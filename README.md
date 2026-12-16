@@ -1,8 +1,8 @@
-# hermes-home-anatomy
+# A guide to the Hermes agent home directory
 
-An annotated, runnable scaffold of the `~/.hermes` agent home directory —
-the single folder that controls everything a Hermes-style personal agent
-knows, remembers, and can do — plus a validator that checks its invariants.
+Generate an example Hermes-style agent home directory, inspect its
+configuration, memory and skills, and run the validator. The scaffold
+shows how the files under `~/.hermes` fit together.
 
 ## What this does and why
 
@@ -40,21 +40,7 @@ in `secrets.json` looks like a real credential.
 
 ## Architecture / data flow
 
-```mermaid
-flowchart TD
-    S[scaffold.py] -->|writes| H[(agent home directory)]
-    H --> C[config.json<br/>models, tools, MCP servers]
-    H --> ID[identity/SOUL.md]
-    H --> M1[memory/facts.md + profile.md]
-    H --> M2[(memory/memory.db<br/>SQLite + FTS5)]
-    H --> SK[skills/*/SKILL.md + references + scripts]
-    H --> CR[cron/jobs.json -> runs/]
-    ID -->|slot 1| P[system prompt at session start]
-    M1 -->|frozen snapshot| P
-    SK -->|on demand| P
-    CR -->|gateway ticks 60s| ISO[isolated job sessions]
-    V[validate.py] -->|audits| H
-```
+![A guide to the Hermes agent home directory · Architecture and data flow](docs/architecture.svg)
 
 ## Run it
 
